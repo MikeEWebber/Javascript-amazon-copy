@@ -62,6 +62,7 @@ products.forEach((product)=>{
 });
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
+updateCartQuantity();
 
 // add event listener for each button
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
