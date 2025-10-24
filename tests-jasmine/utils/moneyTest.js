@@ -1,5 +1,5 @@
 
-import {formatCurrency} from '../scripts/utils/money.js';
+import {formatCurrency} from '../../scripts/utils/money.js';
 
 // describe create a test suite - takes a nuame and a function
 describe('test suite: formatCurrency', () => {

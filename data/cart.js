@@ -1,13 +1,18 @@
 
-export let cart = JSON.parse(localStorage.getItem('cart'));
-
-if (!cart) {
-  cart = [];
-}
+export let cart;
+loadFromStorage();
 
 function saveToStorage(){
   localStorage.setItem('cart', JSON.stringify(cart));
 }
+
+export function loadFromStorage(){
+  cart = JSON.parse(localStorage.getItem('cart'));
+
+if (!cart) {
+  cart = [];
+}
+};
 
 export function addToCart(productId){
   let matchingItem; 
