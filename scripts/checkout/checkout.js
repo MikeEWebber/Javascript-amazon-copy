@@ -6,10 +6,23 @@ import { loadProducts } from "../../data/products.js";
 // import '../../data/cart-class.js' ; 
 // import '../../data/backend-practice.js';
 
-loadProducts(() => {
+// will run the promise immediately 
+// resolve function works like the done function. 
+// lets us control when to go to the next step
+new Promise((resolve) => {
+  loadProducts(() =>{
+    resolve();
+  });
+}).then(() => {
   renderOrderSummary();
   renderPaymentSummary();
-});
+})
+
+
+// loadProducts(() => {
+//   renderOrderSummary();
+//   renderPaymentSummary();
+// });
 
 
 
