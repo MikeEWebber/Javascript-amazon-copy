@@ -65,18 +65,21 @@ function renderProductsGrid() {
   });
   document.querySelector('.js-products-grid').innerHTML = productsHTML;
   updateCartQuantity();
-}
 
-
-
-// add event listener for each button
+  // add event listener for each button
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () =>{
   const productId = button.dataset.productId;
+  console.log(productId);
   addToCart(productId);
   updateCartQuantity();
   });
 });
+}
+
+
+
+
 
 function updateCartQuantity(){
   
