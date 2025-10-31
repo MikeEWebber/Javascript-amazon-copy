@@ -5,9 +5,12 @@ import { loadProducts, loadProductsFetch } from "../../data/products.js";
 
 // async returns a promise. Async lets us use await
 async function loadPage(){
-
-  await loadProductsFetch();
-
+  try{
+    await loadProductsFetch();
+  } catch(error) {
+    console.log('Really unexpected error, please try again later');
+  }
+  
   renderOrderSummary();
   renderPaymentSummary();
 

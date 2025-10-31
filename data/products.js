@@ -79,6 +79,8 @@ export function loadProductsFetch(){
       }
       return new Product(productDetails);
       });
+  }).catch(() => {
+    console.log('Unexpected error, please try again later');
   });
   return promise;
 }
@@ -90,7 +92,7 @@ export function loadProductsFetch(){
 export function loadProducts(fun){
   const xhr = new XMLHttpRequest();
   
-  xhr.addEventListener('load', () => {
+  xhr.addEventListener('load', (error) => {
     products = JSON.parse(xhr.response).map((productDetails) => {
     if (productDetails.type === 'clothing'){
       return new Clothing(productDetails);
@@ -98,6 +100,10 @@ export function loadProducts(fun){
     return new Product(productDetails);
     });
     fun();
+  });
+
+  xhr.addEventListener('error', () =>{
+    console.log('Unexpected error, please try again later')
   });
   
   xhr.open('GET', 'https://supersimplebackend.dev/products');
